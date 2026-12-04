@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4F3EF">
+  <title>Criticality AI — Automation decisions, with context</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Criticality AI home"><span class="brand-mark">C</span><span>criticality<span class="brand-ai">.ai</span></span></a>
+    <nav class="topnav" aria-label="Main navigation"><a class="active" href="#workspace">Risk assessment</a><a href="#principles">Decision principles</a></nav>
+    <div class="top-status"><span class="status-dot"></span> Assessment engine ready</div>
+  </header>
+
+
+  <main class="page-shell" id="workspace">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> AUTOMATION DECISION WORKSPACE</p>
+        <h1>Know what to automate.<br><span>Know where to stop.</span></h1>
+        <p class="intro-lede">Assess the trade-offs before putting a task on autopilot. Get a grounded view of feasibility, risk, safeguards, and where people should stay involved.</p>
+      </div>
+      <div class="intro-meta"><span class="mono">ASSESSMENT / 01</span><span>AI-assisted · Human accountable</span></div>
+    </section>
+
+
+    <section class="workspace-grid" aria-label="Risk analysis workspace">
+      <div class="form-panel panel">
+        <div class="panel-head"><div><p class="panel-kicker">START AN ASSESSMENT</p><h2>Describe the task</h2></div><span class="step-count mono">01 — INPUT</span></div>
+        <form id="analysisForm">
+          <label for="task">Assessment category</label>
+          <select id="task" name="task" required>
+            <option value="ecommerce">E-commerce · refunds & operations</option>
+            <option value="medical">Healthcare · clinical & admin</option>
+            <option value="quantum">AI vs quantum · capability comparison</option>
+          </select>
+          <div class="label-row"><label for="scenario">Task details</label><span class="field-note">Be specific about decisions and consequences</span></div>
+          <textarea id="scenario" name="scenario" minlength="10" maxlength="2000" required placeholder="Describe the task, who it affects, what could go wrong, and how much authority the automation would have…"></textarea>
+          <div class="form-bottom"><span id="charCount" class="mono">0 / 2000</span><button id="analyzeBtn" type="submit">Run assessment <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <div class="sample-row"><span class="sample-label">TRY A SCENARIO</span><button type="button" class="sample-link" data-sample="refund">Refunds under $50 <span>↘</span></button><button type="button" class="sample-link" data-sample="medical">Medical image review <span>↘</span></button><button type="button" class="sample-link" data-sample="quantum">AI vs quantum <span>↘</span></button></div>
+      </div>
+
+      <aside class="context-panel" aria-label="Assessment context">
+        <div class="context-top"><span class="context-number mono">02 / DECISION LENS</span><span class="small-status">FRAMEWORK</span></div>
+        <h3>Every task has a different cost of failure.</h3>
+        <p>Speed and savings matter. So do safety, privacy, reversibility, and who carries the consequences when something goes wrong.</p>
+        <div class="lens-list">
+          <div class="lens-item"><span class="lens-num mono">A</span><div><strong>Impact</strong><p>What happens if the system gets it wrong?</p></div></div>
+          <div class="lens-item"><span class="lens-num mono">B</span><div><strong>Control</strong><p>Can someone review, stop, or reverse the action?</p></div></div>
+          <div class="lens-item"><span class="lens-num mono">C</span><div><strong>Exposure</strong><p>How often could a failure repeat or scale?</p></div></div>
+        </div>
+        <div class="context-note"><span class="note-icon">i</span><p>Use the report as a starting point for review—not as approval to deploy.</p></div>
+      </aside>
+    </section>
+
+
+    <section id="loading" class="loading-panel hidden" aria-live="polite"><span class="loader"></span><div><strong>Reviewing your scenario</strong><p>Checking feasibility, failure modes, and safeguards…</p></div></section>
+    <section id="errorBox" class="error-panel hidden" role="alert"></section>
+    <section id="resultSection" class="results panel hidden" aria-live="polite">
+      <div class="results-head"><div><p class="panel-kicker">ASSESSMENT OUTPUT</p><h2>Review the findings</h2></div><span class="result-tag"><span class="status-dot"></span> REPORT READY</span></div>
+      <div class="result-body" id="resultContent"></div>
+      <div class="results-foot"><span class="mono">CRITICALITY AI / GENERATED ASSESSMENT</span><span>Verify recommendations before acting.</span></div>
+    </section>
+
+
+    <section class="principles" id="principles"><div class="principles-title"><p class="panel-kicker">OUR DECISION PRINCIPLES</p><h2>Automation is a decision.<br>Not a default.</h2></div><div class="principle-copy"><p>We look beyond whether a task can be automated. The useful question is whether it should be, under what constraints, and who remains responsible.</p><span class="mono">ASSESS · LIMIT · MONITOR · REVIEW</span></div></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">C</span><span>criticality<span class="brand-ai">.ai</span></span></a><span>Decision support for responsible automation.</span><span class="mono">MVP / 2026</span></footer>
+  <script src="/script.js"></script>
+</body>
+</html>
