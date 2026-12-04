@@ -1,8 +1,11 @@
 import os
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from backend.services.risk_analyzer import analyze_scenario
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
+
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 
 # 10 KB limit: allows 2,001-char scenario tests to reach 400 validation,
 # while rejecting 11,000-byte payloads with 413 Payload Too Large.
@@ -27,6 +30,11 @@ def unsupported_media_type(error):
         "success": False,
         "error": "Content-Type must be application/json."
     }), 415
+
+
+@app.route("/", methods=["GET"])
+def serve_index():
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 
 @app.route("/api/health", methods=["GET"])
