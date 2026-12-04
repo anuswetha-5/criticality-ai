@@ -99,3 +99,5 @@ Do not use real patient data in test scenarios.
 ## Responsible Use
 
 Criticality AI provides AI-generated assessments, not guarantees of safety or correctness. High-impact decisions require appropriate human review, validation, monitoring, and safeguards. Quantum-computing capabilities should be distinguished from experimental research and future potential.
+## Demo
+![Criticality AI demo](screenshots/demo.png)
